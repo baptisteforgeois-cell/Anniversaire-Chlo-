@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour toi ♡</title>
+<style>
+:root{
+  --kaki:#607653;
+  --kaki2:#82966d;
+  --turq:#65e8d5;
+  --turq2:#a7fff2;
+  --pink:#ff9fca;
+  --pink2:#ffd0e5;
+  --cream:#fffaf2;
+  --white:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream)}
+body{
+  min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(167,255,242,.45),transparent 24%),
+    radial-gradient(circle at 85% 15%,rgba(255,159,202,.35),transparent 25%),
+    radial-gradient(circle at 50% 90%,rgba(160,223,131,.28),transparent 30%),
+    linear-gradient(135deg,#49633f,#769365 45%,#2f706a);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.8;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.9) 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(167,255,242,.8) 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(255,159,202,.65) 1px,transparent 1.5px);
+  background-size:90px 90px,140px 140px,190px 190px;
+  background-position:15px 20px,60px 80px,30px 120px;
+  animation:stars 8s linear infinite;
+}
+body:after{
+  content:"";position:fixed;width:55vw;height:55vw;border-radius:50%;
+  top:-25vw;right:-20vw;pointer-events:none;
+  background:rgba(101,232,213,.24);filter:blur(65px);
+  animation:orb 10s ease-in-out infinite alternate;
+}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.card{
+  width:min(92vw,720px);position:relative;text-align:center;padding:62px 28px;
+  border:1px solid rgba(255,255,255,.42);border-radius:34px;
+  background:linear-gradient(145deg,rgba(96,118,83,.72),rgba(36,105,98,.57));
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 90px rgba(101,232,213,.18),0 25px 90px rgba(34,62,43,.35);
+}
+.eyebrow{
+  color:var(--turq2);font:700 11px Arial,sans-serif;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:18px;text-shadow:0 0 18px rgba(167,255,242,.5)
+}
+h1{font-size:clamp(44px,11vw,82px);font-weight:400;line-height:.95;margin:0 0 22px;text-shadow:0 0 30px rgba(255,255,255,.22)}
+p{font-size:18px;line-height:1.7;max-width:510px;margin:0 auto 30px}
+.button{
+  border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:15px 31px;
+  background:rgba(255,255,255,.08);color:white;cursor:pointer;
+  font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;
+  box-shadow:0 0 25px rgba(101,232,213,.16);transition:.35s
+}
+.button:hover{transform:translateY(-3px) scale(1.02);background:rgba(101,232,213,.3);box-shadow:0 0 35px rgba(101,232,213,.38)}
+.hidden{display:none!important}
+.code-input{
+  width:min(100%,350px);padding:17px 20px;margin:12px auto 8px;display:block;
+  border:1px solid rgba(255,255,255,.5);border-radius:15px;outline:none;
+  background:rgba(25,70,64,.35);color:white;text-align:center;
+  font:18px Arial,sans-serif;letter-spacing:5px
+}
+.code-input:focus{border-color:var(--turq2);box-shadow:0 0 25px rgba(101,232,213,.25)}
+.error{height:23px;color:var(--pink2);font:13px Arial,sans-serif;opacity:0}
+.error.show{opacity:1}
+.shake{animation:shake .35s}
+.map-wrap{width:min(96vw,1050px);margin:auto;padding:28px 18px 45px}
+.map-head{text-align:center;margin-bottom:20px}
+.map-head h2{font-size:clamp(32px,7vw,56px);font-weight:400;margin:5px 0 8px;text-shadow:0 0 25px rgba(255,255,255,.2)}
+.map-head p{font-size:15px;margin:0 auto;opacity:.9}
+.map{
+  position:relative;min-height:620px;border-radius:38px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.35);
+  background:
+    radial-gradient(circle at 50% 50%,rgba(101,232,213,.25),transparent 30%),
+    radial-gradient(circle at 20% 70%,rgba(255,159,202,.25),transparent 24%),
+    linear-gradient(145deg,rgba(91,119,75,.78),rgba(29,92,87,.72));
+  box-shadow:0 0 90px rgba(101,232,213,.2),inset 0 0 80px rgba(255,255,255,.06);
+}
+.map:before{
+  content:"";position:absolute;inset:-30%;
+  background:repeating-radial-gradient(ellipse at center,transparent 0 70px,rgba(255,255,255,.06) 72px 73px);
+  transform:rotate(-8deg);opacity:.45
+}
+.path{position:absolute;left:17%;top:50%;width:66%;height:3px;background:linear-gradient(90deg,transparent,var(--turq2),var(--pink),var(--turq2),transparent);box-shadow:0 0 15px rgba(167,255,242,.5);transform:rotate(-12deg);border-radius:10px}
+.path2{position:absolute;left:30%;top:62%;width:45%;height:3px;background:linear-gradient(90deg,var(--pink2),var(--turq2),var(--pink2));box-shadow:0 0 15px rgba(255,159,202,.4);transform:rotate(28deg);border-radius:10px}
+.island{
+  position:absolute;width:145px;height:115px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:12px;cursor:pointer;border:1px solid rgba(255,255,255,.5);
+  background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.25),rgba(101,232,213,.16) 45%,rgba(35,91,72,.5));
+  box-shadow:0 0 25px rgba(101,232,213,.18),inset 0 0 30px rgba(255,255,255,.08);
+  transition:.4s
+}
+.island:hover{transform:scale(1.07);box-shadow:0 0 38px rgba(167,255,242,.4)}
+.island.locked{filter:saturate(.55);opacity:.78;cursor:default}
+.island.locked:hover{transform:none}
+.icon{font-size:27px;display:block;margin-bottom:6px}
+.label{font:700 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.lock{font-size:11px;opacity:.8;margin-top:4px}
+.i1{left:8%;top:14%}.i2{right:7%;top:13%}.i3{left:5%;bottom:12%}.i4{right:6%;bottom:10%}
+.i5{left:50%;top:40%;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,159,202,.34),rgba(101,232,213,.17) 50%,rgba(35,91,72,.5));}
+.i6{left:31%;top:8%}.i7{right:28%;bottom:5%}
+.center-heart{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);pointer-events:none;color:var(--pink2);font-size:28px;text-shadow:0 0 25px rgba(255,159,202,.9);animation:heart 2.3s ease-in-out infinite}
+.note{text-align:center;margin:18px auto 0;font:12px Arial,sans-serif;opacity:.75}
+.toast{
+  position:fixed;left:50%;bottom:25px;transform:translate(-50%,30px);opacity:0;
+  padding:13px 19px;border-radius:999px;background:rgba(31,70,64,.85);
+  border:1px solid rgba(255,255,255,.35);font:13px Arial,sans-serif;
+  transition:.4s;z-index:10
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;pointer-events:none;font-size:18px;animation:fall 2.2s ease-out forwards;z-index:20}
+@keyframes stars{to{background-position:15px 110px,60px 10px,30px 230px}}
+@keyframes orb{to{transform:translate(-12vw,10vh) scale(1.15)}}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+@keyframes heart{50%{transform:translate(-50%,-50%) scale(1.25);opacity:.75}}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(90vh) rotate(600deg);opacity:0}}
+
+.mailbox{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:76px;height:82px;cursor:pointer;z-index:5;filter:drop-shadow(0 0 16px rgba(255,159,202,.8));animation:floaty 3s ease-in-out infinite}
+.mailbox .box{position:absolute;left:13px;top:22px;width:50px;height:42px;border-radius:8px 8px 10px 10px;background:linear-gradient(145deg,#ffb5d5,#65e8d5);border:2px solid rgba(255,255,255,.75)}
+.mailbox .roof{position:absolute;left:10px;top:12px;width:56px;height:24px;border-radius:50% 50% 8px 8px;background:linear-gradient(145deg,#ffd0e5,#a7fff2);border:2px solid rgba(255,255,255,.8)}
+.mailbox .flag{position:absolute;right:3px;top:8px;width:4px;height:29px;background:#fff;border-radius:5px;box-shadow:0 0 8px #fff}.mailbox .flag:after{content:"";position:absolute;right:0;top:0;width:16px;height:9px;background:#ff9fca;border-radius:3px;box-shadow:0 0 10px #ff9fca}
+.mailbox .post{position:absolute;left:35px;top:62px;width:7px;height:18px;background:#fff;border-radius:5px}
+.mailbox-label{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;font:700 11px Arial,sans-serif;letter-spacing:1.5px;color:#fff;text-shadow:0 0 12px rgba(255,159,202,1);animation:pulseGlow 2s infinite}
+.house{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:76px;z-index:4;filter:drop-shadow(0 0 18px rgba(167,255,242,.65));animation:floaty 4s ease-in-out infinite}
+.upgrade-button{display:block;margin:18px auto 0;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;padding:12px 20px;font:700 11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,50,48,.48);backdrop-filter:blur(12px);z-index:50}
+.modal-card{width:min(92vw,620px);max-height:88vh;overflow:auto;border-radius:30px;padding:30px 24px;background:linear-gradient(145deg,rgba(255,250,242,.97),rgba(220,255,249,.96));color:#31534a;box-shadow:0 0 80px rgba(101,232,213,.35),0 30px 80px rgba(30,70,60,.35);position:relative}
+.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:25px;color:#55756d;cursor:pointer}
+.letter{margin:18px auto 0;max-width:510px;padding:28px 25px;background:linear-gradient(135deg,#fffdf7,#fff5fa);border-radius:8px;box-shadow:0 8px 30px rgba(76,91,80,.15);font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:19px;line-height:1.75;text-align:left;transform:rotate(-.4deg);border-left:4px solid #ffb5d5}
+.letter-title{text-align:center;font-size:26px;color:#6d8b70;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.choice{border:1px solid rgba(96,118,83,.22);border-radius:20px;padding:14px 8px;background:#fff;cursor:pointer;transition:.3s;text-align:center;color:#46645b}
+.choice:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(101,232,213,.22)}
+.choice.selected{outline:3px solid #65e8d5;box-shadow:0 0 25px rgba(101,232,213,.35)}
+.choice .big{font-size:42px;display:block;margin-bottom:7px}.choice strong{font:700 11px Arial,sans-serif;letter-spacing:.7px}.choice small{display:block;margin-top:5px;font:11px Arial,sans-serif;opacity:.72;line-height:1.35}
+@keyframes floaty{50%{transform:translateX(-50%) translateY(-7px)}}@keyframes pulseGlow{50%{opacity:.55;text-shadow:0 0 22px #fff,0 0 30px #ff9fca}}
+
+@media(max-width:600px){
+ .map{min-height:650px}
+ .island{width:125px;height:100px}
+ .i1{left:3%;top:10%}.i2{right:3%;top:10%}.i3{left:2%;bottom:12%}.i4{right:2%;bottom:12%}
+ .i6{left:27%;top:31%}.i7{right:24%;bottom:34%}
+ .i5{top:53%}
+}
+</style>
+</head>
+<body>
+
+<section class="screen" id="welcome">
+  <main class="card">
+    <div class="eyebrow">Un endroit rien que pour toi</div>
+    <h1>Pour toi.</h1>
+    <p>Une petite aventure se prépare ici.<br>Mais pour l'instant, il n'y a encore rien à découvrir.</p>
+    <button class="button" onclick="showCode()">Entrer</button>
+    <div style="margin-top:28px;color:var(--pink2);font-size:24px">✦ ♡ ✧</div>
+  </main>
+</section>
+
+<section class="screen hidden" id="codeScreen">
+  <main class="card">
+    <div class="eyebrow">Accès privé</div>
+    <h1>Un petit secret.</h1>
+    <p>Tu as trouvé le dernier indice.<br>Entre maintenant le code que tu as découvert.</p>
+    <input class="code-input" id="codeInput" maxlength="30" placeholder="• • • • • • • •">
+    <div class="error" id="error">Oups… ce n'est pas ça 😭 Essaie encore ✨</div>
+    <button class="button" onclick="checkCode()">Déverrouiller</button>
+    <div style="margin-top:28px;color:var(--pink2);font-size:24px">♡ ✦ ♡</div>
+  </main>
+</section>
+
+<section id="mapScreen" class="hidden">
+  <div class="map-wrap">
+    <div class="map-head">
+      <div class="eyebrow">Bienvenue dans notre petit monde</div>
+      <h2>Toi & moi ✨</h2>
+      <p>Explore les endroits qui se débloqueront peu à peu.</p>
+    </div>
+    <div class="map">
+      <div class="path"></div><div class="path2"></div>
+      <div class="center-heart">♡</div>
+<div class="house" id="house">🏡</div>
+<div class="mailbox" onclick="openLetter()" title="Ouvre-moi"><div class="roof"></div><div class="box"></div><div class="flag"></div><div class="post"></div></div>
+<div class="mailbox-label">💌 OUVRE-MOI 💌</div>
+
+      <div class="island i1 locked" onclick="lockedMessage()"><div><span class="icon">📖</span><span class="label">Notre histoire</span><div class="lock">🔒 bientôt</div></div></div>
+      <div class="island i2 locked" onclick="lockedMessage()"><div><span class="icon">📸</span><span class="label">Nos souvenirs</span><div class="lock">🔒 bientôt</div></div></div>
+      <div class="island i3 locked" onclick="lockedMessage()"><div><span class="icon">💚</span><span class="label">Ce que j'aime chez toi</span><div class="lock">🔒 bientôt</div></div></div>
+      <div class="island i4 locked" onclick="lockedMessage()"><div><span class="icon">💌</span><span class="label">Ce que je ressens</span><div class="lock">🔒 bientôt</div></div></div>
+      <div class="island i6 locked" onclick="lockedMessage()"><div><span class="icon">🌸</span><span class="label">Tes petites choses</span><div class="lock">🔒 bientôt</div></div></div>
+      <div class="island i7 locked" onclick="lockedMessage()"><div><span class="icon">🌟</span><span class="label">Ce qui nous attend</span><div class="lock">🔒 bientôt</div></div></div>
+      <div class="island i5 locked" onclick="lockedMessage()"><div><span class="icon">🎁</span><span class="label">La dernière surprise</span><div class="lock">🔒 bientôt</div></div></div>
+    </div>
+    <button class="upgrade-button" onclick="openUpgrades()">🏝️ Améliorer mon île</button>
+<div class="note">Ton île va grandir avec chaque épreuve. Tu pourras choisir son style. ✨</div>
+  </div>
+</section>
+
+
+<div class="modal hidden" id="letterModal"><div class="modal-card"><button class="close" onclick="closeModal('letterModal')">×</button>
+<div class="eyebrow" style="color:#6d8b70;text-shadow:none">Une petite lettre pour toi</div>
+<div class="letter"><div class="letter-title">Pour toi, 💗</div>
+Je ne sais pas toujours trouver les mots parfaits, alors je vais simplement te dire ce que je pense vraiment.<br><br>
+J’admire ton courage, ta gentillesse et ton intelligence. J’aime cette petite façon que tu as d’être mignonne sans même essayer, et j’aime encore plus ces moments où tu me parles et où, pendant quelques instants, tout paraît plus simple.<br><br>
+On a déjà traversé des choses, on s’est parfois éloignés, puis on s’est retrouvés. Et malgré tout ça, il y a toujours eu quelque chose qui m’a donné envie de revenir vers toi.<br><br>
+Alors pour ton anniversaire, je voulais te donner quelque chose qui ne soit pas juste un message. Un petit monde que tu peux découvrir, améliorer et remplir de souvenirs, comme une petite partie de nous deux.<br><br>
+J’espère que chaque petite lumière ici te rappellera une chose : <strong>tu comptes énormément pour moi.</strong><br><br>
+Profite de ton aventure. Et surtout… profite de ta journée. ✨<br><br>
+<div style="text-align:right">Avec beaucoup d’affection,<br>moi. ♡</div></div></div></div>
+<div class="modal hidden" id="upgradeModal"><div class="modal-card"><button class="close" onclick="closeModal('upgradeModal')">×</button>
+<div class="eyebrow" style="color:#6d8b70;text-shadow:none">Atelier de l'île</div>
+<h2 style="text-align:center;color:#46645b;font-weight:400;margin:6px 0">Choisis la maison de ton petit monde 🏡</h2>
+<p style="text-align:center;color:#55756d;font:14px Arial,sans-serif;line-height:1.5">Pas de mauvais choix. C'est ton île, alors c'est toi qui décides comment elle grandit.</p>
+<div class="choices">
+<div class="choice" onclick="chooseHouse(this,'🏡')"><span class="big">🏡</span><strong>Petit cocon</strong><small>Douce, fleurie et chaleureuse.</small></div>
+<div class="choice" onclick="chooseHouse(this,'🏠')"><span class="big">🏠</span><strong>Maison turquoise</strong><small>Lumineuse, moderne et pleine de magie.</small></div>
+<div class="choice" onclick="chooseHouse(this,'🏰')"><span class="big">🏰</span><strong>Château des étoiles</strong><small>Rêveur, romantique et féerique.</small></div>
+</div><p id="upgradeMessage" style="text-align:center;color:#6d8b70;font:13px Arial,sans-serif;margin:18px 0 0;min-height:20px"></p></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CODE="12345678";
+
+function showCode(){
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("codeScreen").classList.remove("hidden");
+ setTimeout(()=>document.getElementById("codeInput").focus(),250);
+}
+function checkCode(){
+ const input=document.getElementById("codeInput"), error=document.getElementById("error");
+ if(input.value.trim().toUpperCase()===CODE.toUpperCase()){
+   unlock();
+ }else{
+   error.classList.add("show"); input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); input.value="";
+ }
+}
+function unlock(){
+ document.getElementById("codeScreen").classList.add("hidden");
+ document.getElementById("mapScreen").classList.remove("hidden");
+ for(let i=0;i<55;i++) makeParticle();
+}
+function makeParticle(){
+ const el=document.createElement("div"); el.className="confetti";
+ const symbols=["✦","✧","♡","♥","✿","•"];
+ el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.left=(Math.random()*100)+"vw"; el.style.top=(-5-Math.random()*10)+"vh";
+ el.style.color=Math.random()>.5?"#a7fff2":"#ffd0e5";
+ el.style.animationDuration=(1.4+Math.random()*1.7)+"s";
+ document.body.appendChild(el); setTimeout(()=>el.remove(),2500);
+}
+
+function openLetter(){document.getElementById("letterModal").classList.remove("hidden");burstHearts(24)}
+function openUpgrades(){document.getElementById("upgradeModal").classList.remove("hidden")}
+function closeModal(id){document.getElementById(id).classList.add("hidden")}
+function chooseHouse(el,emoji){document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");document.getElementById("house").textContent=emoji;document.getElementById("upgradeMessage").textContent="✨ Ta maison vient d'apparaître sur l'île !";burstHearts(12)}
+function burstHearts(n){for(let i=0;i<n;i++){const el=document.createElement("div");el.className="confetti";el.textContent=Math.random()>.35?"♡":"✦";el.style.left=(42+Math.random()*16)+"vw";el.style.top=(42+Math.random()*12)+"vh";el.style.color=Math.random()>.5?"#ff9fca":"#a7fff2";el.style.animationDuration=(1.2+Math.random()*1.4)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),2500)}}
+
+function lockedMessage(){
+ const t=document.getElementById("toast");
+ t.textContent="Encore un peu de patience… cette partie est à découvrir plus tard ✨";
+ t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2500);
+}
+document.getElementById("codeInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkCode()});document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.add("hidden")}));
+</script>
+</body>
+</html>
